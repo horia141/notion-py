@@ -628,7 +628,7 @@ class QueryResult(object):
         self.aggregates = result.get("aggregationResults", [])
 
     def _get_block_ids(self, result):
-        return result["collection_group_results"]["blockIds"]
+        return result["reducerResults"]["collection_group_results"]["blockIds"]
 
     def _get_block(self, id):
         block = CollectionRowBlock(self._client, id)
