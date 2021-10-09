@@ -326,7 +326,7 @@ class RecordStore(object):
             "collectionId": collection_id,
             "collectionViewId": collection_view_id,
             "loader": {
-                "limit": 500,
+                "limit": 100,
                 "loadContentCover": True,
                 "query": search,
                 "userLocale": "en",
