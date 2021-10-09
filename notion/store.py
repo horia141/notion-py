@@ -323,22 +323,30 @@ class RecordStore(object):
             sort = [sort]
 
         data = {
-            "collectionId": collection_id,
-            "collectionViewId": collection_view_id,
+            "collection": {
+                "id": collection_id,
+                "spaceId": self._client.current_space.id
+            },
+            "collectionView": {
+                "id": collection_view_id,
+                "spaceId": self._client.current_space.id
+            },
             "loader": {
-                "limit": 100,
+                "filter": {
+                    "filters": filter,
+                    "operator": filter_operator
+                },
+                "reducers": {
+                    "collection_group_results": {
+                        "limit": 1000,
+                        "type": "results"
+                    }
+                },
+                "searchQuery": search,
+                "type": "reducer",
                 "loadContentCover": True,
-                "query": search,
-                "userLocale": "en",
                 "userTimeZone": str(get_localzone()),
-                "type": type,
-            },
-            "query": {
-                "aggregate": aggregate,
-                "filter": filter,
-                "filter_operator": filter_operator,
-                "sort": sort,
-            },
+            }
         }
 
         response = self._client.post("queryCollection", data).json()
